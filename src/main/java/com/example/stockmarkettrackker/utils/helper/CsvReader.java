@@ -2,11 +2,14 @@ package com.example.stockmarkettrackker.utils.helper;
 
 import com.example.stockmarkettrackker.model.PriceUpdate;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * The Csv Reader reads CSV File.
@@ -24,25 +27,23 @@ public class CsvReader {
      */
     public static List<PriceUpdate> readStocks(String filePath) {
         List<PriceUpdate> priceUpdates = new ArrayList<>();
-        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(filePath))) {
-            String line = null;
-            while ((line = bufferedReader.readLine()) != null) {
-                String[] values = line.split(",");
-                if (values.length >= 3) {
-                    try {
-                        String symbol = values[0].trim();
-                        Double price = Double.parseDouble(values[1].trim());
-                        Long timeStamp = Long.parseLong(values[2].trim());
-                        priceUpdates.add(new PriceUpdate(symbol, price, timeStamp));
-                    } catch (NumberFormatException numberFormatException) {
-                        System.err.println("Bad Metric Received and hence skipping reading stocks");
-                    }
-                }
-            }
+        try (Stream<String> lines = Files.lines(Paths.get(filePath))) {
+            return lines.filter(line -> !line.isEmpty())
+                    .map(line -> line.split(","))
+                    .filter(values -> values.length >= 3)
+                    .map(CsvReader::mapToPriceUpdate)
+                    .collect(Collectors.toList());
         } catch (IOException e) {
             System.err.println("Fatal: CSV File Not Found or Error while reading CSV File");
         }
         return priceUpdates;
+    }
+
+    private static PriceUpdate mapToPriceUpdate(String[] values) {
+        String symbol = values[0].trim();
+        Double price = Double.parseDouble(values[1].trim());
+        Instant timeStamp = Instant.parse(values[2].trim());
+        return new PriceUpdate(symbol, price, timeStamp);
     }
 
 }

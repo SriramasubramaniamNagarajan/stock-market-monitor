@@ -3,6 +3,7 @@ package com.example.stockmarkettrackker.service;
 import com.example.stockmarkettrackker.model.PriceUpdate;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * The interface Market service.
@@ -36,7 +37,7 @@ public interface MarketService {
      * @param symbol  the symbol
      * @return the price update
      */
-    PriceUpdate findLatestUpdate(List<PriceUpdate> updates, String symbol);
+    Optional<PriceUpdate> findLatestUpdate(List<PriceUpdate> updates, String symbol);
 
     /**
      * Sort by price list.

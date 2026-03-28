@@ -6,6 +6,7 @@ import com.example.stockmarkettrackker.service.impl.MarketServiceImpl;
 import com.example.stockmarkettrackker.utils.helper.CsvReader;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * The Stock Market Tracker Application.
@@ -24,7 +25,7 @@ public class StockMarketTrackerApplication {
     public static void main(String[] args) {
         MarketService marketService = new MarketServiceImpl();
         List<PriceUpdate> priceUpdates = CsvReader.readStocks("src/main/resources/stocks.csv");
-        System.out.println("------ Java 7 ----------");
+        System.out.println("------ Java 8 ----------");
         System.out.println("------ Printing price Updates ----------");
         marketService.printStocks(priceUpdates);
         System.out.println("------ Printing price Updates ----------");
@@ -33,13 +34,13 @@ public class StockMarketTrackerApplication {
         marketService.printStocks(filtered);
         System.out.println("------ Filter High Value Stocks ----------");
         System.out.println("------ Find Latest Updated Stocks ----------");
-        PriceUpdate latestUpdate = marketService.findLatestUpdate(priceUpdates, "TCS");
-        System.out.println("Latest Updated Stock : " + latestUpdate.toString());
+        Optional<PriceUpdate> latestUpdate = marketService.findLatestUpdate(priceUpdates, "TCS");
+        System.out.println("Latest Updated Stock : " + latestUpdate.get());
         System.out.println("------ Find Latest Updated Stocks ----------");
         System.out.println("------ Sort By Stock Price ----------");
         List<PriceUpdate> sorted = marketService.sortByPrice(priceUpdates);
         marketService.printStocks(sorted);
         System.out.println("------ Sort By Stock Price ----------");
-        System.out.println("------ Java 7 ----------");
+        System.out.println("------ Java 8 ----------");
     }
 }
