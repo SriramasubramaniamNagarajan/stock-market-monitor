@@ -1,6 +1,43 @@
 # stock-market-monitor
 stock-market-monitor is used to represent stocks in indian stock market using various java versions
 
+# java-8 - console response
+
+------ Java 8 ----------  
+------ Printing price Updates ----------  
+PriceUpdate : [Symbol : RELIANCE Price : 2985.40 at TimeStamp : 2026-01-01T00:00:00Z ]  
+PriceUpdate : [Symbol : TCS Price : 4120.15 at TimeStamp : 2026-02-01T00:00:00Z ]  
+PriceUpdate : [Symbol : HDFCBANK Price : 1450.60 at TimeStamp : 2026-01-11T00:00:00Z ]  
+PriceUpdate : [Symbol : RELIANCE Price : 3010.00 at TimeStamp : 2026-01-21T00:00:00Z ]  
+PriceUpdate : [Symbol : INFY Price : 1620.45 at TimeStamp : 2026-02-01T00:00:00Z ]  
+PriceUpdate : [Symbol : ZOMATO Price : 182.30 at TimeStamp : 2026-01-01T01:00:00Z ]  
+PriceUpdate : [Symbol : TCS Price : 4095.50 at TimeStamp : 2026-10-01T00:00:00Z ]  
+PriceUpdate : [Symbol : HDFCBANK Price : 1445.00 at TimeStamp : 2026-11-01T00:00:00Z ]  
+PriceUpdate : [Symbol : RELIANCE Price : 2998.15 at TimeStamp : 2026-12-01T00:00:00Z ]  
+PriceUpdate : [Symbol : TATASTEEL Price : 155.20 at TimeStamp : 2026-01-01T00:20:00Z ]  
+PriceUpdate : [Symbol : MRF Price : 132500.00 at TimeStamp : 2026-01-01T00:05:00Z ]  
+------ Printing price Updates ----------  
+------ Filter High Value Stocks ----------  
+PriceUpdate : [Symbol : MRF Price : 132500.00 at TimeStamp : 2026-01-01T00:05:00Z ]  
+------ Filter High Value Stocks ----------  
+------ Find Latest Updated Stocks ----------  
+Latest Updated Stock : PriceUpdate : [Symbol : TCS Price : 4095.50 at TimeStamp : 2026-10-01T00:00:00Z ]  
+------ Find Latest Updated Stocks ----------  
+------ Sort By Stock Price ----------  
+PriceUpdate : [Symbol : TATASTEEL Price : 155.20 at TimeStamp : 2026-01-01T00:20:00Z ]  
+PriceUpdate : [Symbol : ZOMATO Price : 182.30 at TimeStamp : 2026-01-01T01:00:00Z ]  
+PriceUpdate : [Symbol : HDFCBANK Price : 1445.00 at TimeStamp : 2026-11-01T00:00:00Z ]  
+PriceUpdate : [Symbol : HDFCBANK Price : 1450.60 at TimeStamp : 2026-01-11T00:00:00Z ]  
+PriceUpdate : [Symbol : INFY Price : 1620.45 at TimeStamp : 2026-02-01T00:00:00Z ]  
+PriceUpdate : [Symbol : RELIANCE Price : 2985.40 at TimeStamp : 2026-01-01T00:00:00Z ]  
+PriceUpdate : [Symbol : RELIANCE Price : 2998.15 at TimeStamp : 2026-12-01T00:00:00Z ]  
+PriceUpdate : [Symbol : RELIANCE Price : 3010.00 at TimeStamp : 2026-01-21T00:00:00Z ]  
+PriceUpdate : [Symbol : TCS Price : 4095.50 at TimeStamp : 2026-10-01T00:00:00Z ]  
+PriceUpdate : [Symbol : TCS Price : 4120.15 at TimeStamp : 2026-02-01T00:00:00Z ]  
+PriceUpdate : [Symbol : MRF Price : 132500.00 at TimeStamp : 2026-01-01T00:05:00Z ]  
+------ Sort By Stock Price ----------  
+------ Java 8 ----------  
+
 # java-7 - console response
 ------ Java 7 ----------  
 ------ Printing price Updates ----------  

@@ -3,10 +3,10 @@ package com.example.stockmarkettrackker.service.impl;
 import com.example.stockmarkettrackker.model.PriceUpdate;
 import com.example.stockmarkettrackker.service.MarketService;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * The Market Service Implementation class.
@@ -24,10 +24,7 @@ public class MarketServiceImpl implements MarketService {
      */
     @Override
     public void printStocks(List<PriceUpdate> updates) {
-        for (PriceUpdate priceUpdate : updates) {
-            System.out.println("Symbol : " + priceUpdate.getSymbol() + " Price : " + priceUpdate.getPrice()
-                    + " TimeStamp : " + priceUpdate.getTimeStamp());
-        }
+        updates.forEach(priceUpdate -> System.out.println(priceUpdate.toString()));
     }
 
     /**
@@ -39,13 +36,9 @@ public class MarketServiceImpl implements MarketService {
      */
     @Override
     public List<PriceUpdate> filterHighValueStocks(List<PriceUpdate> updates, Double threshold) {
-        List<PriceUpdate> highValueStocks = new ArrayList<>();
-        for (PriceUpdate priceUpdate : updates) {
-            if (priceUpdate.getPrice() > threshold) {
-                highValueStocks.add(priceUpdate);
-            }
-        }
-        return highValueStocks;
+        return updates.stream()
+                .filter(priceUpdate -> priceUpdate.getPrice() > threshold)
+                .collect(Collectors.toList());
     }
 
     /**
@@ -56,14 +49,10 @@ public class MarketServiceImpl implements MarketService {
      * @return the price update
      */
     @Override
-    public PriceUpdate findLatestUpdate(List<PriceUpdate> updates, String symbol) {
-        PriceUpdate latestPriceUpdate = updates.get(0);
-        for (PriceUpdate priceUpdate : updates) {
-            if (priceUpdate.getTimeStamp() > latestPriceUpdate.getTimeStamp()) {
-                latestPriceUpdate = priceUpdate;
-            }
-        }
-        return latestPriceUpdate;
+    public Optional<PriceUpdate> findLatestUpdate(List<PriceUpdate> updates, String symbol) {
+        return updates.stream()
+                .filter(priceUpdate -> priceUpdate.getSymbol().equalsIgnoreCase(symbol))
+                .max(Comparator.comparing(PriceUpdate::getTimeStamp));
     }
 
     /**
@@ -74,12 +63,7 @@ public class MarketServiceImpl implements MarketService {
      */
     @Override
     public List<PriceUpdate> sortByPrice(List<PriceUpdate> updates) {
-        Collections.sort(updates, new Comparator<PriceUpdate>() {
-            @Override
-            public int compare(PriceUpdate o1, PriceUpdate o2) {
-                return Double.compare(o1.getPrice(), o2.getPrice());
-            }
-        });
+        updates.sort(Comparator.comparingDouble(PriceUpdate::getPrice));
         return updates;
     }
 
